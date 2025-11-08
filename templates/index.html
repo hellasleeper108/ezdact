@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EZDact - ML Text Scanner & Redactor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>EZDact</h1>
+            <p class="subtitle">ML-Powered Text Scanner & Redactor</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <div id="uploadSection" class="section">
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Click to upload or drag and drop an image</p>
+                    <p class="upload-hint">PNG, JPG, JPEG (max 16MB)</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <!-- Loading Section -->
+            <div id="loadingSection" class="section" style="display: none;">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Scanning image for text...</p>
+                </div>
+            </div>
+
+            <!-- Canvas Section -->
+            <div id="canvasSection" class="section" style="display: none;">
+                <div class="canvas-container">
+                    <canvas id="imageCanvas"></canvas>
+                </div>
+
+                <div class="controls">
+                    <div class="info-bar">
+                        <span id="textCount">0 text regions detected</span>
+                        <span id="selectedCount">0 selected</span>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="selectAllBtn" class="btn btn-secondary">Select All</button>
+                        <button id="deselectAllBtn" class="btn btn-secondary">Deselect All</button>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="copyBtn" class="btn btn-primary" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy Selected Text
+                        </button>
+                        <button id="saveBtn" class="btn btn-primary" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Save Redacted Image
+                        </button>
+                    </div>
+
+                    <button id="resetBtn" class="btn btn-link">Upload New Image</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
